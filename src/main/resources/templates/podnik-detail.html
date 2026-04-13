@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail podniku</title>
+    <link rel="stylesheet" th:href="@{/css/podnik-detail.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="left">
+        <a href="/podnik" class="btn">← Zpět na seznam</a>
+    </div>
+    <div class="right" th:if="${#authentication.authenticated}">
+        <div class="account-dropdown">
+            <span th:text="${#authentication.name}">Účet</span>
+            <div class="dropdown-content">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn btn-logout">Odhlásit se</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="right" th:if="${!#authentication.authenticated}">
+        <a href="/" class="btn">Přihlásit se</a>
+    </div>
+</header>
+
+<div class="container wide">
+
+    <div class="podnik-detail">
+        <div class="left">
+            <img th:src="@{${podnik.urlFotografie}}" alt="podnik">
+        </div>
+        <div class="right">
+            <h1 th:text="${podnik.nazev}"></h1>
+            <div class="rating big" th:attr="data-value=${prumer}">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p th:text="${podnik.popis}"></p>
+            <button class="btn" onclick="document.getElementById('rating-section').scrollIntoView({ behavior: 'smooth' })">
+                Hodnotit
+            </button>
+        </div>
+    </div>
+
+    <div id="rating-section">
+        <div class="rating-form">
+            <h3 th:text="${mojeHodnoceni != null} ? 'Změnit hodnocení' : 'Přidat hodnocení'"></h3>
+
+            <form id="hodnoceniForm">
+                <input type="hidden" name="podnik_id" th:value="${podnik.id}">
+                <input type="hidden" name="hodnoceni_id" th:if="${mojeHodnoceni != null}" th:value="${mojeHodnoceni.id}">
+                <select name="rating" required>
+                    <option value="">Vyber</option>
+                    <option value="5" th:selected="${mojeHodnoceni != null and mojeHodnoceni.hodnota == 5}">5 ⭐</option>
+                    <option value="4" th:selected="${mojeHodnoceni != null and mojeHodnoceni.hodnota == 4}">4 ⭐</option>
+                    <option value="3" th:selected="${mojeHodnoceni != null and mojeHodnoceni.hodnota == 3}">3 ⭐</option>
+                    <option value="2" th:selected="${mojeHodnoceni != null and mojeHodnoceni.hodnota == 2}">2 ⭐</option>
+                    <option value="1" th:selected="${mojeHodnoceni != null and mojeHodnoceni.hodnota == 1}">1 ⭐</option>
+                </select>
+                <textarea name="komentar" placeholder="Komentář..." th:text="${mojeHodnoceni != null} ? ${mojeHodnoceni.komentar} : ''"></textarea>
+                <button type="submit" th:text="${mojeHodnoceni != null} ? 'Změnit hodnocení' : 'Přidat hodnocení'"></button>
+            </form>
+
+            <form th:if="${mojeHodnoceni != null}" id="smazForm" style="margin-top:10px;">
+                <input type="hidden" name="hodnoceni_id" th:value="${mojeHodnoceni.id}">
+                <input type="hidden" name="podnik_id" th:value="${podnik.id}">
+                <button type="submit" class="btn btn-danger">Smazat hodnocení</button>
+            </form>
+        </div>
+
+        <div class="filter">
+            <label>Filtrovat:</label>
+            <select id="ratingFilter" onchange="filterRatings()">
+                <option value="all">Vše</option>
+                <option th:each="h : ${unikatniHodnoty}" th:value="${h}" th:text="${h + ' ⭐'}"></option>
+            </select>
+        </div>
+
+        <div class="rating-list">
+            <div class="rating-item" th:each="h : ${hodnoceni}" th:attr="data-rating=${h.hodnota}">
+                <div class="stars" th:attr="data-value=${h.hodnota}">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p th:text="${h.komentar}"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const hodForm = document.getElementById('hodnoceniForm');
+        const smazForm = document.getElementById('smazForm');
+
+        // Funkce vykreslení hvězd
+        function renderStars() {
+            document.querySelectorAll('.rating, .stars').forEach(div => {
+                const value = parseFloat(div.dataset.value) || 0;
+                div.querySelectorAll('span').forEach((star, index) => {
+                    star.classList.remove('full','half','empty');
+                    if(index + 1 <= value) star.classList.add('full');
+                    else if(index + 0.5 <= value) star.classList.add('half');
+                    else star.classList.add('empty');
+                });
+            });
+        }
+
+        renderStars();
+
+        hodForm.addEventListener('submit', async e=>{
+            e.preventDefault();
+            const formData = new FormData(hodForm);
+            await fetch('/hodnoceni/pridat', {method:'POST', body:formData});
+            alert("Hodnocení bylo úspěšně uloženo!");
+            location.reload();
+        });
+
+        if(smazForm){
+            smazForm.addEventListener('submit', async e=>{
+                e.preventDefault();
+                const formData = new FormData(smazForm);
+                await fetch('/hodnoceni/smazat', {method:'POST', body:formData});
+                alert("Hodnocení bylo úspěšně smazáno!");
+                location.reload();
+            });
+        }
+
+    });
+</script>
+
+</body>
+</html>

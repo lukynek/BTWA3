@@ -1,0 +1,9 @@
+POST http://localhost:8080/api/hodnoceni
+Content-Type: application/json
+
+{
+  "uzivatelId": 1,
+  "podnikId": 1,
+  "hodnota": 5,
+  "komentar": "super test"
+}

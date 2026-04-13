@@ -1,0 +1,223 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1c1c1c;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    height: 50px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+}
+
+.navbar .btn {
+    color: #fff;
+    text-decoration: none;
+    background: #555;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.navbar .btn:hover {
+    background: #777;
+}
+
+.account-dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.account-dropdown span {
+    padding: 5px 10px;
+    background: #555;
+    border-radius: 4px;
+}
+
+.account-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #444;
+    min-width: 150px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 4px;
+}
+
+.dropdown-content .btn-logout {
+    width: 100%;
+    background: none;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdown-content .btn-logout:hover {
+    background-color: #666;
+}
+
+
+
+
+.container.wide {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* TOP ROW */
+.wide .podnik-detail {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.wide .left img {
+    width: 400px;
+    border-radius: 12px;
+}
+
+.wide .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.wide .right h1 {
+    color: #ff8000;
+    margin-bottom: 10px;
+}
+
+.rating.big {
+    display: flex;
+    gap: 5px;
+}
+
+ .stars>span{
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+.rating.big span {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: url('../fotografie/star-empty.svg') no-repeat center;
+    background-size: contain;
+}
+.stars .empty {
+    background: url('../fotografie/star-empty.svg') no-repeat center;
+    background-size: contain;
+}
+.rating.big span.full,.stars .full {
+    background: url('../fotografie/star-full.svg') no-repeat center;
+    background-size: contain;
+}
+
+.rating.big span.half,.stars .half {
+    background: url('../fotografie/star-half.svg') no-repeat center;
+    background-size: contain;
+}
+
+.right p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+    width: fit-content;
+    padding: 10px 20px;
+    background: #ff8000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s all;
+}
+
+.btn:hover {
+    background: #e67300;
+}
+.rating-form button.btn-danger {
+    color: #2a2a2a;
+    background: white;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s all;
+}
+
+.rating-form button.btn-danger:hover{
+    background: #e67300;
+    color:  #fff;
+    border: 1px solid #e67300;
+}
+/* FORM */
+.rating-form {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.rating-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rating-form select,
+.rating-form textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+.rating-form button {
+    background: #ff8000;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* FILTER */
+.filter {
+    margin-bottom: 20px;
+}
+
+.filter select {
+    padding: 8px;
+    border-radius: 6px;
+}
+
+/* LIST */
+.rating-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rating-item {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.stars {
+    font-weight: bold;
+    display: flex;
+    gap: 5px;
+}

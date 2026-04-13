@@ -1,0 +1,153 @@
+/* Body a základní styl */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #1c1c1c; /* tmavé pozadí */
+    color: #ffffff; /* bílý text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Kontejner formuláře */
+.container {
+    background-color: #2c2c2c;
+    padding: 40px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 0 20px rgba(255, 128, 0, 0.5);
+}
+
+/* Hlavní nadpis formuláře */
+.container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff8000;
+}
+
+/* Form-toggle tlačítka nahoře */
+.form-toggle {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.form-toggle button {
+    flex: 1;
+    padding: 12px 0;
+    background-color: #1c1c1c;
+    color: #bbbbbb;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    max-width: -webkit-fill-available;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+.form-toggle button:last-child {
+    margin-right: 0;
+}
+#login-form button, #register-form button{
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #ff8000;
+    color: #1c1c1c;
+}
+
+.form-toggle button.active,
+.form-toggle button:hover {
+    background-color: #e67300;
+    color: #1c1c1c;
+}
+
+#login-form button:hover, #register-form button:hover {
+    background: #e67300;
+    color: #1c1c1c;
+}
+
+/* Formulář */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputy */
+form input {
+    max-width: stretch;
+    margin-bottom: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    background-color: #1c1c1c;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* Placeholder text */
+form input::placeholder {
+    color: #bbbbbb;
+}
+
+/* Tlačítko submit */
+form button.submit-btn {
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #ff8000;
+    border: none;
+    color: #1c1c1c;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+form button.submit-btn:hover {
+    background-color: #e67300;
+}
+
+/* Chybová hláška */
+.error {
+    color: #ff4d4d;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Odkaz mezi formuláři */
+.toggle-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #ff8000;
+    text-decoration: none;
+}
+
+.toggle-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive pro mobil */
+@media (max-width: 400px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    form input, form button, .form-toggle button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

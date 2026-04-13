@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Podniky</title>
+    <link rel="stylesheet" th:href="@{/css/podniky.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="left">
+        <a href="javascript:history.back()" class="btn">← Zpět</a>
+    </div>
+    <div class="right" th:if="${#authentication.authenticated}">
+        <div class="account-dropdown">
+            <span th:text="${#authentication.name}">Účet</span>
+            <div class="dropdown-content">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn btn-logout">Odhlásit se</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="right" th:if="${!#authentication.authenticated}">
+        <a href="/" class="btn">Přihlásit se</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <form method="get" action="/podnik" class="filter-bar">
+        <input type="text" name="search" placeholder="Hledat podnik...">
+        <select name="sort">
+            <option value="">Řazení</option>
+            <option value="rating_desc">⭐ Nejlepší</option>
+            <option value="rating_asc">⭐ Nejhorší</option>
+            <option value="name_asc">A → Z</option>
+            <option value="name_desc">Z → A</option>
+        </select>
+        <button type="submit">OK</button>
+    </form>
+
+    <div class="podnik-grid">
+        <div class="podnik-card" th:each="podnik : ${podniky}">
+            <img th:src="@{${podnik.urlFotografie}}" alt="podnik">
+            <div class="podnik-content">
+                <h2 th:text="${podnik.nazev}"></h2>
+                <p th:text="${podnik.popis}"></p>
+
+                <div class="rating" th:attr="data-podnik-id=${podnik.id}">
+                    ⭐ <span th:text="${podnik.prumerneHodnoceni}"></span> / 5
+                </div>
+
+                <a th:href="@{'/podnik/' + ${podnik.id}}" class="btn">Detail</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function aktualizujHodnoceni(){
+        document.querySelectorAll('.rating[data-podnik-id]').forEach(async div=>{
+            const id = div.dataset.podnikId;
+            const res = await fetch(`/podnik/${id}/hodnoceni`);
+            const data = await res.json();
+            div.querySelector('span').textContent = data.prumer.toFixed(1);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", ()=> aktualizujHodnoceni());
+</script>
+
+</body>
+</html>

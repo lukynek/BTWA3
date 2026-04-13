@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login / Registrace</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="form-container">
+
+        <!-- Přepínač formulářů -->
+        <div class="form-toggle">
+            <button id="login-toggle" th:classappend="${showLogin} ? 'active' : ''">Přihlášení</button>
+            <button id="register-toggle" th:classappend="${showRegister} ? 'active' : ''">Registrace</button>
+        </div>
+
+        <!-- Login formulář -->
+        <form id="login-form" th:action="@{/prihlaseni}" method="post" th:style="${showRegister} ? 'display:none;' : 'display:flex;'">
+            <h2>Přihlášení</h2>
+            <div class="error" th:if="${param.error}" th:text="'Chybné přihlašovací údaje!'"></div>
+            <div class="error" th:text="${loginError}"></div>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="heslo" placeholder="Heslo" required>
+            <button type="submit">Přihlásit se</button>
+        </form>
+
+        <!-- Registrace formulář -->
+        <form id="register-form" th:action="@{/registrace}" method="post" th:style="${showRegister} ? 'display:flex;' : 'display:none;'">
+            <h2>Registrace</h2>
+            <div class="error" th:text="${registraceError}"></div>
+            <div class="error" th:if="${param.error}" th:text="'Chybné přihlašovací údaje!'"></div>
+            <div class="error" th:text="${registraceSuccess}"></div>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="heslo" placeholder="Heslo" required>
+            <input type="password" name="hesloPotvrzeni" placeholder="Potvrzení hesla" required>
+            <button type="submit">Registrovat se</button>
+        </form>
+
+    </div>
+</div>
+
+<script>
+    const loginToggle = document.getElementById('login-toggle');
+    const registerToggle = document.getElementById('register-toggle');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    loginToggle.addEventListener('click', () => {
+        loginForm.style.display = 'flex';
+        registerForm.style.display = 'none';
+        loginToggle.classList.add('active');
+        registerToggle.classList.remove('active');
+    });
+
+    registerToggle.addEventListener('click', () => {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'flex';
+        registerToggle.classList.add('active');
+        loginToggle.classList.remove('active');
+    });
+</script>
+</body>
+</html>
